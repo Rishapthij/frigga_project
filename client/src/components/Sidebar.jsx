@@ -20,9 +20,11 @@ function Sidebar({ open, onNavigate, user }) {
     },
     {
       label: 'Laboratory',
-      links: user.role === 'student'
-        ? [{ to: '/equipment', label: 'Equipment' }, { to: '/report-issue', label: 'Report an issue' }]
-        : [{ to: '/equipment', label: 'Equipment' }],
+      links: [
+        { to: '/equipment', label: 'Equipment' },
+        { to: '/issues', label: user.role === 'student' ? 'My issues' : 'Issues' },
+        ...(user.role === 'student' ? [{ to: '/report-issue', label: 'Report an issue' }] : []),
+      ],
     },
   ] : guestSections;
 

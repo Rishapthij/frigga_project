@@ -12,6 +12,7 @@ import Equipment from './pages/Equipment.jsx';
 import EquipmentHistory from './pages/EquipmentHistory.jsx';
 import ReportIssue from './pages/ReportIssue.jsx';
 import IssueDetail from './pages/IssueDetail.jsx';
+import Issues from './pages/Issues.jsx';
 import { dashboards, useAuth } from './context/AuthContext.jsx';
 
 function ProtectedRoute({ role }) {
@@ -73,6 +74,7 @@ function App() {
             <Route element={<ProtectedRoute />}>
               <Route path="/equipment" element={<Equipment />} />
               <Route path="/equipment/:id/history" element={<EquipmentHistory />} />
+              <Route path="/issues" element={<Issues />} />
               <Route path="/issues/:id" element={<IssueDetail />} />
             </Route>
             <Route element={<ProtectedRoute role="student" />}>

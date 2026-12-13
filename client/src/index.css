@@ -407,6 +407,32 @@ button {
   border-top: 1px solid var(--border);
 }
 
+.issue-list-table {
+  min-width: 46rem;
+  overflow-wrap: anywhere;
+}
+
+.issue-status-filter {
+  max-width: 16rem;
+}
+
+.issue-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.65rem;
+  margin-top: 1rem;
+  color: var(--muted);
+}
+
+.issue-pagination button:disabled,
+.issue-pagination button[aria-disabled="true"] {
+  background: #e8eff4;
+  color: var(--muted);
+  cursor: default;
+}
+
 .equipment-page {
   display: grid;
   gap: 1.15rem;
