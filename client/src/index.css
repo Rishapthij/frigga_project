@@ -256,16 +256,21 @@ button {
   font-weight: 650;
 }
 
-.auth-form input {
+.auth-form input,
+.equipment-field input,
+.equipment-field select {
   width: 100%;
   min-height: 2.75rem;
-  margin-bottom: 0.5rem;
   padding: 0.55rem 0.7rem;
   border: 1px solid #8299aa;
   border-radius: 0.45rem;
   background: white;
   color: var(--navy);
   font: inherit;
+}
+
+.auth-form input {
+  margin-bottom: 0.5rem;
 }
 
 .auth-form .field-hint {
@@ -305,20 +310,26 @@ button {
 }
 
 .page-card .auth-error,
-.page-card .auth-success {
+.page-card .auth-success,
+.equipment-feedback {
   padding: 0.55rem 0.7rem;
   border-radius: 0.45rem;
 }
 
-.page-card .auth-error {
+.page-card .auth-error,
+.equipment-feedback.auth-error {
   background: #fce8e8;
   color: #882b2b;
 }
 
-.page-card .auth-success {
-  margin-top: 1rem;
+.page-card .auth-success,
+.equipment-feedback.auth-success {
   background: #dff5ec;
   color: #185e46;
+}
+
+.page-card .auth-success {
+  margin-top: 1rem;
 }
 
 .stat-card,
@@ -393,6 +404,103 @@ button {
 
 .issue-table tbody tr {
   border-top: 1px solid var(--border);
+}
+
+.equipment-page {
+  display: grid;
+  gap: 1.15rem;
+  max-width: 80rem;
+}
+
+.equipment-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem 1.25rem;
+}
+
+.equipment-heading h1 {
+  margin: 0;
+  color: var(--navy);
+  font-size: clamp(1.7rem, 4vw, 2.5rem);
+  letter-spacing: -0.035em;
+  line-height: 1.15;
+}
+
+.equipment-panel {
+  min-width: 0;
+  padding: clamp(1rem, 2.5vw, 1.5rem);
+  border: 1px solid var(--border);
+  border-radius: 0.85rem;
+  background: white;
+}
+
+.equipment-panel h2 {
+  margin: 0 0 1rem;
+  color: var(--navy);
+  font-size: 1.3rem;
+}
+
+.equipment-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+  gap: 0.8rem 1rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.equipment-field {
+  display: grid;
+  gap: 0.3rem;
+  min-width: 0;
+  color: var(--navy);
+  font-size: 0.9rem;
+  font-weight: 650;
+}
+
+.equipment-field input,
+.equipment-field select {
+  font-weight: 400;
+}
+
+.equipment-page button:disabled {
+  cursor: default;
+}
+
+.equipment-results {
+  margin-top: 1.25rem;
+}
+
+.equipment-count {
+  margin: 0 0 0.55rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.equipment-table {
+  min-width: 39rem;
+  overflow-wrap: anywhere;
+}
+
+.equipment-feedback {
+  margin: 0;
+}
+
+.equipment-results .equipment-feedback,
+.equipment-fields + .equipment-feedback {
+  margin-block: 0.85rem;
+}
+
+.equipment-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 @media (max-width: 44rem) {

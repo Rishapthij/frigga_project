@@ -4,6 +4,7 @@ const cors = require('cors');
 const dotenv = require('dotenv');
 const connectDB = require('./config/db');
 const authRoutes = require('./routes/authRoutes');
+const equipmentRoutes = require('./routes/equipmentRoutes');
 
 dotenv.config({ path: path.join(__dirname, '.env'), quiet: true });
 
@@ -18,6 +19,7 @@ app.get('/api/health', (req, res) => {
 });
 
 app.use('/api/auth', authRoutes);
+app.use('/api/equipment', equipmentRoutes);
 
 app.use((error, req, res, next) => {
   if (res.headersSent) {
