@@ -350,6 +350,42 @@ button {
   font-weight: 700;
 }
 
+.analytics-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  gap: 0.85rem;
+}
+
+.analytics-ranking {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+  padding-inline-start: 1.5rem;
+}
+
+.analytics-rank-label {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.35rem 1rem;
+  margin-bottom: 0.35rem;
+  overflow-wrap: anywhere;
+}
+
+.analytics-bar-track,
+.analytics-bar {
+  height: 0.65rem;
+  border-radius: 0.5rem;
+}
+
+.analytics-bar-track {
+  background: #e8eff4;
+}
+
+.analytics-bar {
+  background: var(--teal);
+}
+
 .status-badge {
   display: inline-block;
   padding: 0.2rem 0.55rem;

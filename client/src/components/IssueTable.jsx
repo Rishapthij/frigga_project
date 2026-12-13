@@ -20,7 +20,7 @@ function reportedDate(value) {
   return Number.isNaN(date) ? '—' : <time dateTime={value}>{dateFormat.format(date)}</time>;
 }
 
-function IssueTable({ issues = [], equipmentById, emptyMessage = 'No issues to display.' }) {
+function IssueTable({ issues = [], equipmentById, emptyMessage = 'No issues to display.', showPriority = true }) {
   if (issues.length === 0) {
     return <p className="table-empty" role="status">{emptyMessage}</p>;
   }
@@ -33,7 +33,7 @@ function IssueTable({ issues = [], equipmentById, emptyMessage = 'No issues to d
             <th scope="col">Ticket ID</th>
             <th scope="col">Equipment</th>
             <th scope="col">Category</th>
-            <th scope="col">Priority</th>
+            {showPriority && <th scope="col">Priority</th>}
             <th scope="col">Status</th>
             <th scope="col">Reported date</th>
             <th scope="col">Action</th>
@@ -45,7 +45,7 @@ function IssueTable({ issues = [], equipmentById, emptyMessage = 'No issues to d
               <th scope="row">{issue.ticketId ?? '—'}</th>
               <td>{equipmentLabel(issue.equipment, equipmentById)}</td>
               <td>{issue.category ?? '—'}</td>
-              <td>{issue.priority ?? '—'}</td>
+              {showPriority && <td>{issue.priority ?? '—'}</td>}
               <td><StatusBadge status={issue.status} /></td>
               <td>{reportedDate(issue.createdAt)}</td>
               <td><Link to={`/issues/${issue._id}`} aria-label={`View issue ${issue.ticketId}`}>View</Link></td>

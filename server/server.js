@@ -6,6 +6,7 @@ const connectDB = require('./config/db');
 const authRoutes = require('./routes/authRoutes');
 const equipmentRoutes = require('./routes/equipmentRoutes');
 const issueRoutes = require('./routes/issueRoutes');
+const analyticsRoutes = require('./routes/analyticsRoutes');
 
 dotenv.config({ path: path.join(__dirname, '.env'), quiet: true });
 
@@ -22,6 +23,7 @@ app.get('/api/health', (req, res) => {
 app.use('/api/auth', authRoutes);
 app.use('/api/equipment', equipmentRoutes);
 app.use('/api/issues', issueRoutes);
+app.use('/api/analytics', analyticsRoutes);
 
 app.use((error, req, res, next) => {
   if (res.headersSent) {
