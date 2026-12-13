@@ -24,15 +24,17 @@ export function issueUserLabel(reference, currentUser) {
   return typeof id === 'string' && id.trim() ? id : 'Unknown user';
 }
 
-export default function IssueTimeline({ timeline, currentUser }) {
+export default function IssueTimeline({
+  timeline, currentUser, headingId = 'issue-timeline-heading', headingAs: Heading = 'h2',
+}) {
   const entries = (timeline ?? [])
     .map((entry, index) => ({ entry, index }))
     .filter(({ entry }) => typeof entry?.action === 'string' && Object.hasOwn(actionLabels, entry.action))
     .sort((a, b) => timestamp(a.entry.timestamp) - timestamp(b.entry.timestamp) || a.index - b.index);
 
   return (
-    <section className="issue-section" aria-labelledby="issue-timeline-heading">
-      <h2 id="issue-timeline-heading">Timeline</h2>
+    <section className="issue-section" aria-labelledby={headingId}>
+      <Heading id={headingId}>Timeline</Heading>
       {entries.length === 0 ? <p>No timeline activity has been recorded.</p> : (
         <ol className="issue-timeline">
           {entries.map(({ entry, index }) => (

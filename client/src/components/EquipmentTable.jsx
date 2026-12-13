@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import StatusBadge from './StatusBadge.jsx';
 
 export default function EquipmentTable({ equipment, onEdit, editing }) {
@@ -13,7 +14,7 @@ export default function EquipmentTable({ equipment, onEdit, editing }) {
             <th scope="col">Category</th>
             <th scope="col">Location</th>
             <th scope="col">Status</th>
-            {onEdit && <th scope="col">Actions</th>}
+            <th scope="col">Actions</th>
           </tr>
         </thead>
         <tbody>
@@ -24,19 +25,25 @@ export default function EquipmentTable({ equipment, onEdit, editing }) {
               <td>{item.category}</td>
               <td>{item.location}</td>
               <td><StatusBadge status={item.status} /></td>
-              {onEdit && (
-                <td>
-                  <button
-                    className="logout-button"
-                    type="button"
-                    aria-label={`Edit ${item.name} (${item.equipmentId})`}
-                    onClick={() => onEdit(item)}
-                    disabled={editing}
-                  >
-                    Edit
-                  </button>
-                </td>
-              )}
+              <td>
+                <div className="equipment-table-actions">
+                  <Link to={`/equipment/${encodeURIComponent(item._id)}/history`}
+                    aria-label={`View history for ${item.name} (${item.equipmentId})`}>
+                    History
+                  </Link>
+                  {onEdit && (
+                    <button
+                      className="logout-button"
+                      type="button"
+                      aria-label={`Edit ${item.name} (${item.equipmentId})`}
+                      onClick={() => onEdit(item)}
+                      disabled={editing}
+                    >
+                      Edit
+                    </button>
+                  )}
+                </div>
+              </td>
             </tr>
           ))}
         </tbody>
