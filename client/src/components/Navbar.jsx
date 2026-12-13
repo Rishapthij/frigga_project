@@ -1,7 +1,8 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { dashboards } from '../context/AuthContext.jsx';
 
-function Navbar({ menuOpen, onMenuToggle }) {
+function Navbar({ menuOpen, onMenuToggle, user, onLogout }) {
   return (
     <header className="navbar">
       <div className="navbar-start">
@@ -20,7 +21,17 @@ function Navbar({ menuOpen, onMenuToggle }) {
           LabFix
         </Link>
       </div>
-      <span className="guest-label">Guest</span>
+      {user ? (
+        <div className="navbar-account">
+          <div className="navbar-identity">
+            <strong>{user.name}</strong>
+            <span>{dashboards[user.role].label}</span>
+          </div>
+          <button className="logout-button" type="button" onClick={onLogout}>Log out</button>
+        </div>
+      ) : (
+        <span className="guest-label">Guest</span>
+      )}
     </header>
   );
 }

@@ -1,7 +1,8 @@
 import React from 'react';
 import { NavLink } from 'react-router-dom';
+import { dashboards } from '../context/AuthContext.jsx';
 
-const sections = [
+const guestSections = [
   {
     label: 'Account',
     links: [
@@ -9,24 +10,22 @@ const sections = [
       { to: '/register', label: 'Register' },
     ],
   },
-  {
-    label: 'Dashboards',
-    links: [
-      { to: '/student', label: 'Student' },
-      { to: '/staff', label: 'Lab staff' },
-      { to: '/admin', label: 'Admin' },
-    ],
-  },
-  {
-    label: 'Laboratory',
-    links: [
-      { to: '/equipment', label: 'Equipment' },
-      { to: '/report-issue', label: 'Report an issue' },
-    ],
-  },
 ];
 
-function Sidebar({ open, onNavigate }) {
+function Sidebar({ open, onNavigate, user }) {
+  const sections = user ? [
+    {
+      label: 'Dashboard',
+      links: [{ to: dashboards[user.role].path, label: dashboards[user.role].label }],
+    },
+    {
+      label: 'Laboratory',
+      links: user.role === 'student'
+        ? [{ to: '/equipment', label: 'Equipment' }, { to: '/report-issue', label: 'Report an issue' }]
+        : [{ to: '/equipment', label: 'Equipment' }],
+    },
+  ] : guestSections;
+
   return (
     <nav id="app-sidebar" className={open ? 'sidebar sidebar--open' : 'sidebar'} aria-label="Main navigation">
       {sections.map(({ label, links }) => (
