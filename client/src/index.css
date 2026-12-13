@@ -258,7 +258,8 @@ button {
 
 .auth-form input,
 .equipment-field input,
-.equipment-field select {
+.equipment-field select,
+.equipment-field textarea {
   width: 100%;
   min-height: 2.75rem;
   padding: 0.55rem 0.7rem;
@@ -462,8 +463,36 @@ button {
 }
 
 .equipment-field input,
-.equipment-field select {
+.equipment-field select,
+.equipment-field textarea {
   font-weight: 400;
+}
+
+.issue-form-fields {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.issue-form-fields textarea {
+  resize: vertical;
+}
+
+.issue-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: 0.75rem 1.5rem;
+}
+
+.issue-facts dt {
+  color: var(--navy);
+  font-weight: 650;
+}
+
+.issue-facts dd {
+  margin: 0;
+}
+
+.issue-text {
+  white-space: pre-wrap;
 }
 
 .equipment-page button:disabled {
