@@ -521,6 +521,31 @@ button {
   white-space: pre-wrap;
 }
 
+.issue-section {
+  margin-top: 1.5rem;
+}
+
+.issue-section summary {
+  color: var(--navy);
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.issue-timeline {
+  display: grid;
+  gap: 0.8rem;
+  margin: 0;
+  padding-inline-start: 1.25rem;
+}
+
+.issue-timeline li {
+  padding-inline-start: 0.25rem;
+}
+
+.issue-event-meta {
+  font-size: 0.875rem;
+}
+
 .equipment-page button:disabled {
   cursor: default;
 }
