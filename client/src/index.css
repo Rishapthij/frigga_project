@@ -1,1 +1,321 @@
-/* Global styles and layout defaults. */
+:root {
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #172d40;
+  background: #f3f7fa;
+  font-synthesis: none;
+  line-height: 1.55;
+  --navy: #10263b;
+  --teal: #08746e;
+  --muted: #4c6375;
+  --border: #d8e3eb;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+a {
+  color: var(--teal);
+}
+
+button {
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid #087c91;
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 2;
+  padding: 0.55rem 0.85rem;
+  border-radius: 0.4rem;
+  background: white;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+.app-shell {
+  display: grid;
+  grid-template-columns: 14.5rem minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  min-height: 100vh;
+}
+
+.navbar {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 4.25rem;
+  padding: 0.65rem clamp(1rem, 3vw, 2rem);
+  border-bottom: 1px solid var(--border);
+  background: white;
+}
+
+.navbar-start,
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.brand {
+  color: var(--navy);
+  font-size: 1.25rem;
+  font-weight: 750;
+  letter-spacing: -0.04em;
+  text-decoration: none;
+}
+
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 0.5rem;
+  background: var(--teal);
+  color: white;
+  font-size: 0.78rem;
+  letter-spacing: 0.03em;
+}
+
+.guest-label {
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: #f3f7fa;
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.menu-button {
+  display: none;
+}
+
+.sidebar {
+  padding: 1.8rem 1rem;
+  background: var(--navy);
+  color: #f2f7fb;
+}
+
+.nav-group + .nav-group {
+  margin-top: 1.5rem;
+}
+
+.nav-heading {
+  margin: 0 0 0.45rem;
+  padding-inline: 0.7rem;
+  color: #aec5d7;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.sidebar ul {
+  display: grid;
+  gap: 0.2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sidebar a {
+  display: block;
+  padding: 0.55rem 0.7rem;
+  border-inline-start: 3px solid transparent;
+  border-radius: 0.45rem;
+  color: inherit;
+  font-weight: 550;
+  text-decoration: none;
+}
+
+.sidebar a:hover {
+  background: #1e3a51;
+}
+
+.sidebar a.active {
+  border-inline-start-color: #7be0d3;
+  background: #1c4655;
+  color: #ecfffc;
+}
+
+.sidebar a:focus-visible {
+  outline-color: #7be0d3;
+}
+
+.main-content {
+  padding: clamp(1rem, 4vw, 3.5rem);
+}
+
+.page-card {
+  width: min(100%, 47rem);
+  padding: clamp(1.35rem, 4vw, 2.75rem);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--teal);
+  border-radius: 0.9rem;
+  background: white;
+  box-shadow: 0 8px 24px #10263b0a;
+  overflow-wrap: anywhere;
+}
+
+.page-card h1 {
+  margin: 0 0 0.65rem;
+  color: var(--navy);
+  font-size: clamp(1.7rem, 4vw, 2.5rem);
+  letter-spacing: -0.035em;
+  line-height: 1.15;
+}
+
+.page-card p {
+  max-width: 55ch;
+  margin: 0;
+  color: var(--muted);
+}
+
+.page-action {
+  display: inline-block;
+  margin-top: 1.35rem;
+  padding: 0.55rem 0.85rem;
+  border: 1px solid #b0d9d6;
+  border-radius: 0.45rem;
+  background: #e9f6f4;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.page-action:hover {
+  background: #d9eeec;
+  text-decoration: underline;
+}
+
+.stat-card,
+.table-empty {
+  margin: 0;
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  background: white;
+  color: var(--muted);
+}
+
+.stat-card dd {
+  margin: 0.2rem 0 0;
+  color: var(--navy);
+  font-size: 1.75rem;
+  font-weight: 700;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  background: #e8eff4;
+  color: #344e60;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.status-badge--amber {
+  background: #fff2d6;
+  color: #744400;
+}
+
+.status-badge--blue {
+  background: #e2efff;
+  color: #184f85;
+}
+
+.status-badge--green {
+  background: #dff5ec;
+  color: #185e46;
+}
+
+.status-badge--red {
+  background: #fce8e8;
+  color: #882b2b;
+}
+
+.table-scroll {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  background: white;
+}
+
+.issue-table {
+  width: 100%;
+  min-width: 30rem;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.issue-table th,
+.issue-table td {
+  padding: 0.7rem 0.85rem;
+}
+
+.issue-table thead {
+  background: #eaf1f6;
+}
+
+.issue-table tbody tr {
+  border-top: 1px solid var(--border);
+}
+
+@media (max-width: 44rem) {
+  .app-shell {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr;
+  }
+
+  .menu-button {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 2.5rem;
+    padding: 0.35rem 0.55rem;
+    border: 1px solid var(--border);
+    border-radius: 0.45rem;
+    background: white;
+    color: var(--navy);
+    font-size: 0.85rem;
+    font-weight: 650;
+    cursor: pointer;
+  }
+
+  .menu-icon {
+    width: 0.85rem;
+    height: 0.55rem;
+    border-block: 2px solid currentColor;
+  }
+
+  .sidebar {
+    display: none;
+    grid-row: 2;
+    padding-block: 1rem;
+  }
+
+  .sidebar--open {
+    display: block;
+  }
+
+  .main-content {
+    grid-row: 3;
+  }
+}
