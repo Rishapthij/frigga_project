@@ -245,6 +245,11 @@ button {
   max-width: 34rem;
 }
 
+.auth-card,
+.page-card[aria-labelledby="issue-detail-heading"] {
+  margin-inline: auto;
+}
+
 .auth-form {
   display: grid;
   gap: 0.6rem;
