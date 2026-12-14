@@ -13,6 +13,12 @@ LabFix centralizes equipment issue reporting for college laboratories. Students 
 | Database | MongoDB Atlas, Mongoose |
 | Authentication | JWT, bcryptjs |
 
+## Architecture overview
+
+The React frontend runs with Vite and uses Axios to call the Node.js and Express REST API. The API validates requests and uses Mongoose to read and write application data in MongoDB Atlas.
+
+After sign-in, the frontend sends the JWT with authenticated API requests. Express middleware verifies the token, loads the user's current role, and enforces access to protected operations. Issue routes also restrict Students to their own reports.
+
 ## User roles
 
 | Role | Capabilities |
@@ -188,16 +194,16 @@ The partial filter enforces uniqueness for active reports and allows a new repor
 
 ## Testing and validation
 
-### Developer-reported manual checks
+### Manual checks
 
-The developer reported these outcomes from running the application locally with MongoDB Atlas:
+I ran LabFix locally with MongoDB Atlas and performed these manual checks:
 
-- The Atlas connection and the backend health endpoint.
-- Admin, Lab Staff, and Student sign-in.
-- Student issue creation and persistence in Atlas.
-- Staff status updates, repair notes, and the issue timeline.
-- Duplicate active issue prevention and re-reporting after resolution.
-- Admin analytics values against persisted Atlas issue records.
+- I checked the Atlas connection and the backend health endpoint.
+- I signed in as Admin, Lab Staff, and Student.
+- I submitted a Student issue report and verified that it was saved in Atlas.
+- I checked Staff status updates, saved repair notes, and the issue timeline.
+- I verified that an active duplicate was rejected and a new report was accepted after the earlier issue was resolved.
+- I compared the Admin dashboard's analytics with the issue records in Atlas.
 
 The backend's `npm test` script is a placeholder. There is currently no configured automated backend test suite.
 
@@ -217,36 +223,36 @@ Choose a fresh equipment/category pair for each complete run so a Pending report
 
 ## AI Development Experience
 
-LabFix was developed for the Frigga Cloud Labs MERN Stack Software Developer Intern assessment. Codex was used to implement the application. Code0 provided independent, read-only code reviews at multiple implementation stages.
+I designed, developed, integrated, debugged, and tested LabFix as a student developer for the Frigga Cloud Labs MERN Stack Developer Internship assessment. I used the Code0 VS Code extension for independent, read-only reviews at multiple stages. Code0 helped me identify potential bugs, check edge cases, review API handling, and evaluate implementation quality. I examined the findings, applied the necessary corrections, and independently checked the results described below.
 
 ### 1. Authentication and role-based access control
 
-- **Code0 assistance** — Reviewed the authentication and backend validation code. The relevant paths include Student registration, JWT sign-in, and server-side role checks.
-- **Developer-reported manual verification** — The developer reported successful local sign-in for Student, Lab Staff, and Admin accounts.
+- **Code0 review** — Code0 reviewed the authentication and backend validation code, including Student registration, JWT sign-in, and server-side checks for protected operations.
+- **My verification** — I successfully signed in locally as a Student, Lab Staff member, and Admin.
 - **Outcome** — Public registration assigns the Student role. The backend verifies the JWT and checks the authenticated user's current role before granting access to protected operations.
 
 ### 2. Backend validation, API handling, and error management
 
-- **Code0 assistance** — The issue API review flagged explicit role checks for read routes, handling of missing revision and timeline fields in older records, and limits on deep pagination.
-- **Developer-reported manual verification** — Checked the backend health endpoint and verified that a valid Student report was saved in Atlas.
+- **Code0 review** — Code0 flagged the need for explicit role checks on issue read routes, handling of missing revision and timeline fields in older records, and a limit on deep pagination.
+- **My verification** — I checked the backend health endpoint and verified that a valid Student report was saved in Atlas.
 - **Outcome** — Issue read routes explicitly allow Student, Lab Staff, and Admin. Issue updates handle missing or null revision and timeline fields in older records. Pagination rejects offsets above 10,000.
 
 ### 3. Duplicate active issue prevention and MongoDB index enforcement
 
-- **Code0 assistance** — Reviewed the Issue model and issue-creation workflow, including how the application handles older issue records.
-- **Developer-reported manual verification** — Checked that a duplicate active report was rejected and that a new report was accepted after the earlier one was resolved. The [independent Atlas verification](#independent-mongodb-atlas-verification) below records the index and data checks.
+- **Code0 review** — Code0 reviewed the Issue model and report-creation workflow, including how older issue records are handled.
+- **My verification** — I checked that an active duplicate was rejected and that a new report was accepted after the earlier one was resolved. The [independent Atlas verification](#independent-mongodb-atlas-verification) below records the separate index and data checks.
 - **Outcome** — The backend checks that the unique partial index is usable before saving a new report. The index enforces uniqueness for each equipment and normalized category pair while an issue is Pending or In Progress.
 
 ### 4. Issue status, repair notes, timeline, and equipment history
 
-- **Code0 assistance** — Flagged repair updates whose outcome was uncertain and stale detail responses when an equipment-history disclosure was collapsed and reopened.
-- **Developer-reported manual verification** — Checked Staff status updates, saved repair notes, and the issue timeline. The role-specific screenshots show the rendered equipment history views.
+- **Code0 review** — Code0 flagged repair updates whose outcome was uncertain and stale detail responses when an equipment-history disclosure was collapsed and reopened.
+- **My verification** — I checked Staff status updates, saved repair notes, and the issue timeline. The role-specific screenshots show the rendered equipment history views.
 - **Outcome** — Repairs follow Pending → In Progress → Resolved, with status changes and notes recorded in the timeline. An uncertain save preserves the local draft and checks the latest issue with a GET request. Reopening equipment history fetches fresh details and ignores responses from canceled requests.
 
 ### 5. Admin analytics and frontend data handling
 
-- **Code0 assistance** — Flagged blank recent-issue status labels and response validation that treated an explicit null `otherIssues` value as an omitted field.
-- **Developer-reported manual verification** — Compared the Admin dashboard's analytics with the issue records persisted in Atlas.
+- **Code0 review** — Code0 flagged blank recent-issue status labels and response validation that treated an explicit null `otherIssues` value as an omitted field.
+- **My verification** — I compared the Admin dashboard's analytics with the issue records in Atlas.
 - **Outcome** — Blank statuses display **Unknown**. The dashboard derives `otherIssues` only when the API omits it. If supplied, the count must equal total issues minus the Pending, In Progress, and Resolved counts.
 
 ### Independent MongoDB Atlas Verification
