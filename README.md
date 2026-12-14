@@ -291,6 +291,12 @@ The shell session used read-only operations throughout and left database records
 | --- | --- |
 | ![Shared LabFix sign-in page](screenshots/01-login.png) | ![Public Student registration form](screenshots/student_registration.png) |
 
+## Known Limitations
+
+- **Automated testing** — The backend's `npm test` script is a placeholder, and an automated backend test suite is not configured. Validation has used the [documented manual checks](#testing-and-validation).
+- **Deployment** — LabFix has been run locally with MongoDB Atlas. Public deployment is outside the current project setup.
+- **Concurrency testing** — The [unique partial index](#required-database-index) enforces one active issue per equipment and normalized category pair. Simultaneous submissions have not been stress-tested.
+
 ## Project status
 
 LabFix has been run locally with MongoDB Atlas. A public deployment is outside the current project setup.
