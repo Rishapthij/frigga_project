@@ -217,17 +217,47 @@ Choose a fresh equipment/category pair for each complete run so a Pending report
 
 ## AI Development Experience
 
-Codex was used to implement the application. CodeZero provided independent, read-only reviews at multiple implementation stages.
+LabFix was developed for the Frigga Cloud Labs MERN Stack Software Developer Intern assessment. Codex was used to implement the application. Code0 provided independent, read-only code reviews at multiple implementation stages.
+
+### 1. Authentication and role-based access control
+
+- **Code0 assistance** — Reviewed the authentication and backend validation code. The relevant paths include Student registration, JWT sign-in, and server-side role checks.
+- **Developer-reported manual verification** — The developer reported successful local sign-in for Student, Lab Staff, and Admin accounts.
+- **Outcome** — Public registration assigns the Student role. The backend verifies the JWT and checks the authenticated user's current role before granting access to protected operations.
+
+### 2. Backend validation, API handling, and error management
+
+- **Code0 assistance** — The issue API review flagged explicit role checks for read routes, handling of missing revision and timeline fields in older records, and limits on deep pagination.
+- **Developer-reported manual verification** — Checked the backend health endpoint and verified that a valid Student report was saved in Atlas.
+- **Outcome** — Issue read routes explicitly allow Student, Lab Staff, and Admin. Issue updates handle missing or null revision and timeline fields in older records. Pagination rejects offsets above 10,000.
+
+### 3. Duplicate active issue prevention and MongoDB index enforcement
+
+- **Code0 assistance** — Reviewed the Issue model and issue-creation workflow, including how the application handles older issue records.
+- **Developer-reported manual verification** — Checked that a duplicate active report was rejected and that a new report was accepted after the earlier one was resolved. The [independent Atlas verification](#independent-mongodb-atlas-verification) below records the index and data checks.
+- **Outcome** — The backend checks that the unique partial index is usable before saving a new report. The index enforces uniqueness for each equipment and normalized category pair while an issue is Pending or In Progress.
+
+### 4. Issue status, repair notes, timeline, and equipment history
+
+- **Code0 assistance** — Flagged repair updates whose outcome was uncertain and stale detail responses when an equipment-history disclosure was collapsed and reopened.
+- **Developer-reported manual verification** — Checked Staff status updates, saved repair notes, and the issue timeline. The role-specific screenshots show the rendered equipment history views.
+- **Outcome** — Repairs follow Pending → In Progress → Resolved, with status changes and notes recorded in the timeline. An uncertain save preserves the local draft and checks the latest issue with a GET request. Reopening equipment history fetches fresh details and ignores responses from canceled requests.
+
+### 5. Admin analytics and frontend data handling
+
+- **Code0 assistance** — Flagged blank recent-issue status labels and response validation that treated an explicit null `otherIssues` value as an omitted field.
+- **Developer-reported manual verification** — Compared the Admin dashboard's analytics with the issue records persisted in Atlas.
+- **Outcome** — Blank statuses display **Unknown**. The dashboard derives `otherIssues` only when the API omits it. If supplied, the count must equal total issues minus the Pending, In Progress, and Resolved counts.
 
 ### Independent MongoDB Atlas Verification
 
-After the CodeZero review, a separate verification connected directly to the `labfix-cluster` Atlas cluster using MongoDB Shell 2.5.10 and confirmed that the `labfix` database exists.
+After the Code0 review, a separate verification connected directly to the `labfix-cluster` Atlas cluster using MongoDB Shell 2.5.10 and confirmed that the `labfix` database exists.
 
-- The `issues` collection contained the index `unique_active_issue_per_equipment_category`, with keys `{ equipment: 1, categoryKey: 1 }`, `unique: true`, and partial filter `{ status: { $in: ["Pending", "In Progress"] } }`.
+- The index definition on the `issues` collection was checked. The index was named `unique_active_issue_per_equipment_category`, with keys `{ equipment: 1, categoryKey: 1 }`, `unique: true`, and partial filter `{ status: { $in: ["Pending", "In Progress"] } }`.
 - A read-only count query returned **0** active issues with a missing, null, or empty `categoryKey`.
-- A read-only aggregation returned **no duplicate** active `(equipment, categoryKey)` combinations.
+- A read-only aggregation found **0** duplicate active `(equipment, categoryKey)` pairs using the stored values.
 
-The shell session used read-only operations throughout and left database records and indexes unchanged. The results describe the database state at the time of verification. Concurrent-request stress testing was outside the scope of these checks.
+The shell session used read-only operations throughout and left database records and indexes unchanged. The results describe the database state at the time of verification. Checking every nonempty `categoryKey` against its normalized category and concurrent-request stress testing were outside the scope of these checks.
 
 ## Screenshots
 
