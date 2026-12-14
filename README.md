@@ -215,9 +215,19 @@ Choose a fresh equipment/category pair for each complete run so a Pending report
 | Report again after resolution | As Student, submit a new report for the same equipment and category after the first ticket is Resolved. | A new **Pending** ticket with a different ID appears. The earlier ticket remains **Resolved**. |
 | Compare Admin analytics with Atlas | As Admin, open the dashboard and compare its totals, status counts, equipment ranking, and recent reports with `labfix.equipment` and `labfix.issues` in Atlas. | Totals and status counts match the stored records. The ranking shows up to five existing equipment items ordered by issue count, and recent reports match the five newest tickets or all tickets if there are fewer. |
 
-## Code review
+## AI Development Experience
 
 Codex was used to implement the application. CodeZero provided independent, read-only reviews at multiple implementation stages.
+
+### Independent MongoDB Atlas Verification
+
+After the CodeZero review, a separate verification connected directly to the `labfix-cluster` Atlas cluster using MongoDB Shell 2.5.10 and confirmed that the `labfix` database exists.
+
+- The `issues` collection contained the index `unique_active_issue_per_equipment_category`, with keys `{ equipment: 1, categoryKey: 1 }`, `unique: true`, and partial filter `{ status: { $in: ["Pending", "In Progress"] } }`.
+- A read-only count query returned **0** active issues with a missing, null, or empty `categoryKey`.
+- A read-only aggregation returned **no duplicate** active `(equipment, categoryKey)` combinations.
+
+The shell session used read-only operations throughout and left database records and indexes unchanged. The results describe the database state at the time of verification. Concurrent-request stress testing was outside the scope of these checks.
 
 ## Screenshots
 
