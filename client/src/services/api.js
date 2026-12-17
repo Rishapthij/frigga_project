@@ -4,7 +4,8 @@ export const SESSION_TOKEN_KEY = 'labfix.token';
 export const SESSION_EXPIRED_EVENT = 'labfix:session-expired';
 
 const api = axios.create({
-  baseURL: import.meta.env.VITE_API_BASE_URL?.trim() || 'http://localhost:5000/api',
+  baseURL: import.meta.env.VITE_API_BASE_URL?.trim()
+    || (import.meta.env.PROD ? '/api' : 'http://localhost:5000/api'),
   allowAbsoluteUrls: false,
   headers: { Accept: 'application/json' },
 });
